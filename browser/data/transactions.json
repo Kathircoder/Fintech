@@ -1,0 +1,162 @@
+[
+  {
+    "id": "tx-001",
+    "date": "2026-01-05",
+    "amount": 5200,
+    "category": "Salary",
+    "type": "income",
+    "description": "Monthly salary"
+  },
+  {
+    "id": "tx-002",
+    "date": "2026-01-06",
+    "amount": 1650,
+    "category": "Housing",
+    "type": "expense",
+    "description": "Rent payment"
+  },
+  {
+    "id": "tx-003",
+    "date": "2026-01-08",
+    "amount": 420,
+    "category": "Groceries",
+    "type": "expense",
+    "description": "Weekly groceries"
+  },
+  {
+    "id": "tx-004",
+    "date": "2026-01-10",
+    "amount": 850,
+    "category": "Freelance",
+    "type": "income",
+    "description": "Design project milestone"
+  },
+  {
+    "id": "tx-005",
+    "date": "2026-01-12",
+    "amount": 128,
+    "category": "Transport",
+    "type": "expense",
+    "description": "Transit pass"
+  },
+  {
+    "id": "tx-006",
+    "date": "2026-01-14",
+    "amount": 210,
+    "category": "Dining",
+    "type": "expense",
+    "description": "Team dinner"
+  },
+  {
+    "id": "tx-007",
+    "date": "2026-01-18",
+    "amount": 95,
+    "category": "Utilities",
+    "type": "expense",
+    "description": "Internet"
+  },
+  {
+    "id": "tx-008",
+    "date": "2026-01-22",
+    "amount": 180,
+    "category": "Entertainment",
+    "type": "expense",
+    "description": "Concert tickets"
+  },
+  {
+    "id": "tx-009",
+    "date": "2026-02-01",
+    "amount": 5200,
+    "category": "Salary",
+    "type": "income",
+    "description": "Monthly salary"
+  },
+  {
+    "id": "tx-010",
+    "date": "2026-02-03",
+    "amount": 1650,
+    "category": "Housing",
+    "type": "expense",
+    "description": "Rent payment"
+  },
+  {
+    "id": "tx-011",
+    "date": "2026-02-05",
+    "amount": 380,
+    "category": "Groceries",
+    "type": "expense",
+    "description": "Groceries"
+  },
+  {
+    "id": "tx-012",
+    "date": "2026-02-07",
+    "amount": 1200,
+    "category": "Freelance",
+    "type": "income",
+    "description": "Consulting retainer"
+  },
+  {
+    "id": "tx-013",
+    "date": "2026-02-09",
+    "amount": 64,
+    "category": "Health",
+    "type": "expense",
+    "description": "Pharmacy"
+  },
+  {
+    "id": "tx-014",
+    "date": "2026-02-11",
+    "amount": 290,
+    "category": "Shopping",
+    "type": "expense",
+    "description": "Winter jacket"
+  },
+  {
+    "id": "tx-015",
+    "date": "2026-02-14",
+    "amount": 145,
+    "category": "Dining",
+    "type": "expense",
+    "description": "Valentine dinner"
+  },
+  {
+    "id": "tx-016",
+    "date": "2026-02-18",
+    "amount": 310,
+    "category": "Groceries",
+    "type": "expense",
+    "description": "Bulk pantry restock"
+  },
+  {
+    "id": "tx-017",
+    "date": "2026-02-22",
+    "amount": 72,
+    "category": "Utilities",
+    "type": "expense",
+    "description": "Electric"
+  },
+  {
+    "id": "tx-018",
+    "date": "2026-03-01",
+    "amount": 5200,
+    "category": "Salary",
+    "type": "income",
+    "description": "Monthly salary"
+  },
+  {
+    "id": "tx-019",
+    "date": "2026-03-02",
+    "amount": 450,
+    "category": "Shopping",
+    "type": "expense",
+    "description": "Home office chair"
+  },
+  {
+    "id": "tx-020",
+    "date": "2026-03-04",
+    "amount": 1650,
+    "category": "Housing",
+    "type": "expense",
+    "description": "Rent payment"
+  }
+]
