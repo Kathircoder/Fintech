@@ -1,0 +1,25 @@
+.route-host {
+  position: relative;
+  min-height: 50vh;
+  overflow: hidden;
+}
+
+.sidebar-link {
+  @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-muted transition-colors duration-200;
+}
+
+.sidebar-link:hover {
+  @apply bg-fin-app text-ink;
+}
+
+.sidebar-link-active {
+  @apply bg-violet-500/10 font-semibold text-violet-600 dark:bg-violet-500/15 dark:text-violet-300;
+}
+
+.sidebar-select {
+  @apply w-full appearance-none rounded-xl border border-fin-line/80 bg-fin-app py-2.5 pl-10 pr-8 text-sm font-medium text-ink outline-none ring-violet-500/20 focus:border-violet-500/50 focus:ring-2 dark:bg-black/20;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 1rem;
+}

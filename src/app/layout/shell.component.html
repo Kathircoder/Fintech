@@ -1,0 +1,239 @@
+<div class="flex min-h-screen bg-fin-app">
+  @if (navOpen) {
+    <button
+      type="button"
+      class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
+      (click)="closeNav()"
+      aria-label="Close menu"
+    ></button>
+  }
+
+  <aside
+    class="fixed left-0 top-0 z-50 flex h-full w-64 flex-col overflow-y-auto border-r border-fin-line/80 bg-fin-card shadow-xl transition-transform duration-300 ease-out md:static md:translate-x-0 md:shadow-none lg:w-72"
+    [class.-translate-x-full]="!navOpen"
+    aria-label="Sidebar"
+  >
+    <div class="flex h-16 items-center gap-3 border-b border-fin-line/60 px-5">
+      <div
+        class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-violet-900 text-white shadow-glow"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M13 10V3L4 14h7v7l9-11h-7z"
+          />
+        </svg>
+      </div>
+      <div>
+        <p class="font-display text-base font-bold leading-tight tracking-tight text-ink">Upocket</p>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-500">Fintech</p>
+      </div>
+    </div>
+
+    <p class="px-5 pb-2 pt-6 text-[10px] font-semibold uppercase tracking-widest text-ink-muted">
+      Navigation
+    </p>
+    <nav class="flex flex-1 flex-col gap-1 px-3" aria-label="Primary">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="sidebar-link-active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="sidebar-link"
+        (click)="closeNav()"
+      >
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+          />
+        </svg>
+        <span class="flex-1">Overview</span>
+        @if (isActive('/dashboard')) {
+          <svg class="h-4 w-4 text-violet-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        }
+      </a>
+      <a
+        routerLink="/transactions"
+        routerLinkActive="sidebar-link-active"
+        class="sidebar-link"
+        (click)="closeNav()"
+      >
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+          />
+        </svg>
+        <span>Transactions</span>
+      </a>
+      <a
+        routerLink="/insights"
+        routerLinkActive="sidebar-link-active"
+        class="sidebar-link"
+        (click)="closeNav()"
+      >
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+          />
+        </svg>
+        <span>Insights</span>
+      </a>
+    </nav>
+
+    <div class="mt-auto space-y-4 border-t border-fin-line/60 p-4">
+      <div>
+        <label class="text-[10px] font-semibold uppercase tracking-widest text-ink-muted" for="sidebar-role">
+          Role
+        </label>
+        <div class="relative mt-1.5" (click)="$event.stopPropagation()">
+          <button
+            id="sidebar-role"
+            type="button"
+            class="flex w-full items-center justify-between rounded-xl border border-fin-line/80 bg-fin-app py-2.5 pl-10 pr-3 text-sm font-medium text-ink outline-none ring-violet-500/20 transition hover:border-violet-500/50 focus:border-violet-500/50 focus:ring-2 dark:bg-black/20"
+            (click)="toggleRoleDropdown($event)"
+            [attr.aria-expanded]="roleDropdownOpen"
+          >
+            <span class="absolute left-3 text-ink-muted" aria-hidden="true">👁</span>
+            <span class="capitalize">{{ finance.role() }}</span>
+            <svg 
+              class="h-4 w-4 text-ink-muted transition-transform duration-200" 
+              [class.rotate-180]="roleDropdownOpen" 
+              fill="none" 
+              viewBox="0 0 24 24" 
+              stroke="currentColor"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          @if (roleDropdownOpen) {
+            <ul 
+              class="absolute bottom-[calc(100%+8px)] left-0 z-50 w-full overflow-hidden rounded-xl border border-fin-line/80 bg-fin-card shadow-xl outline-none" 
+              role="listbox"
+            >
+              <li>
+                <button 
+                  type="button"
+                  class="flex w-full items-center px-4 py-2.5 text-left text-sm font-medium transition-colors hover:bg-violet-500/10 hover:text-violet-500"
+                  [class]="finance.role() === 'viewer' ? 'bg-violet-500/10 text-violet-600 dark:text-violet-400' : 'text-ink-muted'"
+                  (click)="setRole('viewer')"
+                >
+                  Viewer
+                </button>
+              </li>
+              <li>
+                <button 
+                  type="button"
+                  class="flex w-full items-center px-4 py-2.5 text-left text-sm font-medium transition-colors border-t border-fin-line/50 hover:bg-violet-500/10 hover:text-violet-500"
+                  [class]="finance.role() === 'admin' ? 'bg-violet-500/10 text-violet-600 dark:text-violet-400' : 'text-ink-muted'"
+                  (click)="setRole('admin')"
+                >
+                  Admin
+                </button>
+              </li>
+            </ul>
+          }
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="flex w-full items-center justify-between rounded-xl border border-fin-line/70 bg-fin-app/60 px-3 py-2.5 text-left transition hover:border-violet-500/30"
+        (click)="finance.toggleTheme()"
+        [attr.aria-pressed]="finance.theme() === 'dark'"
+      >
+        <span class="flex items-center gap-2 text-sm font-medium text-ink">
+          <span class="text-base" aria-hidden="true">🌙</span>
+          <span>Dark mode</span>
+          <span class="text-xs font-normal text-ink-muted">{{
+            finance.theme() === 'dark' ? 'On' : 'Off'
+          }}</span>
+        </span>
+        <span
+          class="relative h-6 w-11 shrink-0 rounded-full bg-fin-line transition-colors dark:bg-violet-600/50"
+          aria-hidden="true"
+        >
+          <span
+            class="absolute top-1 block h-4 w-4 rounded-full bg-white shadow transition-transform"
+            [class.translate-x-1]="finance.theme() === 'light'"
+            [class.translate-x-6]="finance.theme() === 'dark'"
+          ></span>
+        </span>
+      </button>
+
+      <div class="-mx-1 pt-2 pb-2 scale-95 origin-bottom">
+        <app-savings-goal />
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex min-w-0 flex-1 flex-col md:min-h-screen">
+    <header
+      class="sticky top-0 z-30 flex items-center gap-3 border-b border-fin-line/60 bg-fin-app/90 px-4 py-3 backdrop-blur-md md:hidden"
+    >
+      <button
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-fin-line/80 bg-fin-card text-ink"
+        (click)="toggleNav()"
+        aria-label="Open menu"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          @if (!navOpen) {
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          } @else {
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          }
+        </svg>
+      </button>
+      <span class="font-display text-lg font-bold text-ink">Upocket</span>
+    </header>
+
+    <main class="flex-1 overflow-y-auto">
+      @if (finance.ledgerLoadStatus() === 'loading') {
+        <div
+          class="border-b border-fin-line/60 bg-violet-500/10 px-4 py-2.5 text-center text-sm text-ink"
+          role="status"
+          aria-live="polite"
+        >
+          Loading ledger from mock API…
+        </div>
+      }
+      @if (finance.ledgerLoadStatus() === 'error') {
+        <div
+          class="border-b border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-center text-sm text-amber-900 dark:text-amber-100"
+          role="status"
+          aria-live="polite"
+        >
+          Mock API unreachable — showing bundled seed data.
+        </div>
+      }
+      <div class="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-10">
+        <div class="route-host" [@routeAnimations]="prepareRoute(outlet)">
+          <router-outlet #outlet="outlet" />
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
